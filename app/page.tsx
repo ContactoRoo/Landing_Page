@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Star, MapPin, Menu, X } from "lucide-react"
 import Image from "next/image"
+import { sendContactEmail } from "./actions"
 
 const PawPrint = ({ className = "" }: { className?: string }) => (
   <svg viewBox="0 0 50 50" fill="currentColor" className={`w-12 h-12 text-yellow-400/60 ${className}`}>
@@ -22,17 +23,31 @@ const PawPrint = ({ className = "" }: { className?: string }) => (
 export default function RonnyLandingPage() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" })
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<{ type: "success" | "error"; message: string } | null>(null)
 
-  // Currently logs to console for demonstration. Consider integrating with services like:
-  // - Vercel Forms, SendGrid, Resend, or Nodemailer for email notifications
-  // - A database (Supabase, Neon, etc.) to store contact submissions
-  // - A CRM system for managing customer inquiries
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log("Form submitted:", formData)
-    // TODO: Send to backend API endpoint or email service
-    alert("¡Gracias por tu mensaje! Te contactaremos pronto.")
-    setFormData({ name: "", email: "", message: "" })
+    setIsSubmitting(true)
+    setSubmitStatus(null)
+
+    try {
+      const result = await sendContactEmail(formData)
+
+      if (result.success) {
+        setSubmitStatus({ type: "success", message: result.message })
+        setFormData({ name: "", email: "", message: "" })
+      } else {
+        setSubmitStatus({ type: "error", message: result.message })
+      }
+    } catch (error) {
+      setSubmitStatus({
+        type: "error",
+        message: "Hubo un error al enviar tu mensaje. Por favor intenta de nuevo.",
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -42,23 +57,25 @@ export default function RonnyLandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#1a1d29]">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#1a1d29]/98 backdrop-blur-sm border-b-2 border-red-600">
+    <div className="min-h-screen bg-gradient-to-br from-red-950 via-red-900 to-red-800">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-red-950/98 backdrop-blur-sm border-b-2 border-yellow-400">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Image
               src="/ronny-logo.png"
-              alt="Ronny's Logo"
+              alt="Ronny Chihuahua Logo"
               width={50}
               height={50}
               className="drop-shadow-[0_0_10px_rgba(255,215,0,0.6)]"
             />
-            <span
-              className="text-2xl font-black text-yellow-400 tracking-tight"
-              style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
-            >
-              RONNY'S
-            </span>
+            <Image
+              src="/ronnys-logo-design.png"
+              alt="Ronny's Logo"
+              width={120}
+              height={40}
+              className="drop-shadow-[0_0_10px_rgba(239,68,68,0.6)]"
+              style={{ background: "transparent" }}
+            />
           </div>
 
           {/* Desktop Navigation */}
@@ -112,7 +129,7 @@ export default function RonnyLandingPage() {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="md:hidden bg-[#1a1d29] border-t border-red-600">
+          <nav className="md:hidden bg-red-950 border-t border-yellow-400">
             <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
               <a
                 href="#inicio"
@@ -161,7 +178,7 @@ export default function RonnyLandingPage() {
 
       <section
         id="inicio"
-        className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#1a1d29] via-[#252836] to-[#1a1d29] pt-24 pb-12"
+        className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-red-950/50 via-red-900/30 to-red-950/50 pt-24 pb-12"
       >
         <PawPrint className="absolute top-32 left-10 animate-bounce" style={{ animationDuration: "3s" }} />
         <PawPrint
@@ -173,20 +190,28 @@ export default function RonnyLandingPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-8 flex flex-col items-center">
               <h1
-                className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-4 tracking-tighter text-balance"
+                className="text-5xl md:text-7xl lg:text-8xl font-black text-yellow-400 mb-4 tracking-tighter text-balance"
                 style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
               >
                 Bienvenido a
               </h1>
-              <h2
-                className="text-6xl md:text-8xl font-black text-red-600 drop-shadow-[0_0_20px_rgba(239,68,68,0.6)] mb-6 tracking-tighter"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif", fontStyle: "italic" }}
-              >
-                RONNY'S
-              </h2>
+              <div className="mb-6">
+                <Image
+                  src="/ronnys-logo-design.png"
+                  alt="Ronny's Logo"
+                  width={500}
+                  height={150}
+                  className="drop-shadow-[0_0_30px_rgba(239,68,68,0.6)]"
+                  style={{ background: "transparent" }}
+                />
+              </div>
               <p
                 className="text-2xl md:text-3xl text-yellow-400 mb-8 font-black text-balance tracking-tight"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                style={{
+                  fontFamily: "Impact, 'Arial Black', sans-serif",
+                  WebkitTextStroke: "1.5px #dc2626",
+                  paintOrder: "stroke fill",
+                }}
               >
                 Donde la Dulzura se Encuentra con la Diversión
               </p>
@@ -203,7 +228,7 @@ export default function RonnyLandingPage() {
             <div className="text-center">
               <Button
                 size="lg"
-                className="bg-yellow-400 hover:bg-yellow-500 text-black font-black text-lg px-8 py-6 rounded-full shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:shadow-[0_0_40px_rgba(255,215,0,0.7)] transition-all duration-300 transform hover:scale-105 tracking-tight"
+                className="bg-red-600 hover:bg-red-700 text-white font-black text-lg px-8 py-6 rounded-full shadow-[0_0_30px_rgba(239,68,68,0.5)] hover:shadow-[0_0_40px_rgba(239,68,68,0.7)] transition-all duration-300 transform hover:scale-105 tracking-tight"
                 style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
                 onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })}
               >
@@ -214,7 +239,7 @@ export default function RonnyLandingPage() {
         </div>
       </section>
 
-      <section id="historia" className="py-20 bg-gradient-to-b from-[#1a1d29] via-[#1f2230] to-[#1a1d29] relative">
+      <section id="historia" className="py-20 bg-gradient-to-b from-red-950/50 via-red-900/40 to-red-950/50 relative">
         <PawPrint className="absolute top-10 left-10 animate-bounce" style={{ animationDuration: "3s" }} />
         <PawPrint
           className="absolute top-10 right-10 animate-bounce"
@@ -251,7 +276,7 @@ export default function RonnyLandingPage() {
         </div>
       </section>
 
-      <section id="menu" className="py-20 bg-gradient-to-b from-[#1a1d29] via-[#1f2230] to-[#1a1d29] relative">
+      <section id="menu" className="py-20 bg-gradient-to-b from-red-950/50 via-red-900/40 to-red-950/50 relative">
         <PawPrint
           className="absolute top-10 left-10 animate-bounce"
           style={{ animationDuration: "3s", animationDelay: "0.2s" }}
@@ -316,7 +341,7 @@ export default function RonnyLandingPage() {
           </div>
 
           <div className="max-w-7xl mx-auto space-y-8">
-            <Card className="bg-white border-4 border-dashed border-black p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
+            <Card className="bg-white border-4 border-dashed border-red-600 p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
               <div className="flex flex-col md:flex-row gap-6 items-start">
                 <div className="w-full md:w-48 h-48 flex-shrink-0">
                   <img
@@ -344,7 +369,7 @@ export default function RonnyLandingPage() {
               </div>
             </Card>
 
-            <Card className="bg-white border-4 border-dashed border-black p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
+            <Card className="bg-white border-4 border-dashed border-red-600 p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
               <div className="flex flex-col md:flex-row gap-6 items-start">
                 <div className="w-full md:w-48 h-48 flex-shrink-0">
                   <img
@@ -372,7 +397,7 @@ export default function RonnyLandingPage() {
               </div>
             </Card>
 
-            <Card className="bg-white border-4 border-dashed border-black p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
+            <Card className="bg-white border-4 border-dashed border-red-600 p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
               <div className="flex flex-col md:flex-row gap-6 items-start">
                 <div className="w-full md:w-48 h-48 flex-shrink-0">
                   <img
@@ -399,7 +424,7 @@ export default function RonnyLandingPage() {
               </div>
             </Card>
 
-            <Card className="bg-white border-4 border-dashed border-black p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
+            <Card className="bg-white border-4 border-dashed border-red-600 p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
               <div className="flex flex-col md:flex-row gap-6 items-start">
                 <div className="w-full md:w-48 h-48 flex-shrink-0">
                   <img
@@ -427,7 +452,7 @@ export default function RonnyLandingPage() {
               </div>
             </Card>
 
-            <Card className="bg-white border-4 border-dashed border-black p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
+            <Card className="bg-white border-4 border-dashed border-red-600 p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
               <div className="flex flex-col md:flex-row gap-6 items-start">
                 <div className="w-full md:w-48 h-48 flex-shrink-0">
                   <img
@@ -452,7 +477,7 @@ export default function RonnyLandingPage() {
               </div>
             </Card>
 
-            <Card className="bg-white border-4 border-dashed border-black p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
+            <Card className="bg-white border-4 border-dashed border-red-600 p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
               <div className="flex flex-col md:flex-row gap-6 items-start">
                 <div className="w-full md:w-48 h-48 flex-shrink-0">
                   <img
@@ -477,7 +502,7 @@ export default function RonnyLandingPage() {
               </div>
             </Card>
 
-            <Card className="bg-white border-4 border-dashed border-black p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
+            <Card className="bg-white border-4 border-dashed border-red-600 p-6 md:p-8 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl">
               <div className="flex flex-col md:flex-row gap-6 items-start">
                 <div className="w-full md:w-48 h-48 flex-shrink-0">
                   <img
@@ -501,7 +526,10 @@ export default function RonnyLandingPage() {
         </div>
       </section>
 
-      <section id="encuentranos" className="py-20 bg-gradient-to-b from-[#1a1d29] via-[#1f2230] to-[#1a1d29] relative">
+      <section
+        id="encuentranos"
+        className="py-20 bg-gradient-to-b from-red-950/50 via-red-900/40 to-red-950/50 relative"
+      >
         <PawPrint
           className="absolute top-10 left-10 animate-bounce"
           style={{ animationDuration: "3s", animationDelay: "0.3s" }}
@@ -567,7 +595,7 @@ export default function RonnyLandingPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-b from-[#1a1d29] via-[#1f2230] to-[#1a1d29] relative">
+      <section className="py-20 bg-gradient-to-b from-red-950/50 via-red-900/40 to-red-950 relative">
         <PawPrint className="absolute top-10 left-10 animate-bounce" style={{ animationDuration: "3s" }} />
         <PawPrint
           className="absolute top-10 right-10 animate-bounce"
@@ -621,7 +649,7 @@ export default function RonnyLandingPage() {
         </div>
       </section>
 
-      <section id="contacto" className="py-20 bg-gradient-to-b from-[#1a1d29] via-[#1f2230] to-black relative">
+      <section id="contacto" className="py-20 bg-gradient-to-b from-red-950/50 via-red-900/40 to-red-950 relative">
         <PawPrint
           className="absolute top-10 left-10 animate-bounce"
           style={{ animationDuration: "3s", animationDelay: "0.2s" }}
@@ -646,7 +674,11 @@ export default function RonnyLandingPage() {
             <div className="flex flex-col items-center">
               <h3
                 className="text-2xl font-black text-yellow-400 mb-6 tracking-tight"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                style={{
+                  fontFamily: "Impact, 'Arial Black', sans-serif",
+                  WebkitTextStroke: "1.5px #dc2626",
+                  paintOrder: "stroke fill",
+                }}
               >
                 Síguenos en redes
               </h3>
@@ -676,7 +708,7 @@ export default function RonnyLandingPage() {
                   aria-label="Instagram"
                 >
                   <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225 1.664 4.771 4.919 4.919 1.266.057 1.645.069 4.849.069 3.259 0 3.667-.014 4.947-.072 4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948 0-3.259-.014-3.668-.072-4.948-.196-4.354-2.617-6.78-6.979-6.98-1.281-.057-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                   </svg>
                 </a>
 
@@ -702,7 +734,7 @@ export default function RonnyLandingPage() {
                   aria-label="Facebook"
                 >
                   <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                 </a>
 
@@ -715,7 +747,7 @@ export default function RonnyLandingPage() {
                   aria-label="X (Twitter)"
                 >
                   <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.244H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                 </a>
               </div>
@@ -724,7 +756,11 @@ export default function RonnyLandingPage() {
             <div className="flex flex-col items-center">
               <h3
                 className="text-2xl font-black text-yellow-400 mb-6 tracking-tight"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                style={{
+                  fontFamily: "Impact, 'Arial Black', sans-serif",
+                  WebkitTextStroke: "1.5px #dc2626",
+                  paintOrder: "stroke fill",
+                }}
               >
                 Envíanos un mensaje
               </h3>
@@ -739,6 +775,7 @@ export default function RonnyLandingPage() {
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="bg-[#1a1d29] border-red-600 text-white placeholder:text-neutral-400"
                       required
+                      disabled={isSubmitting}
                     />
                   </div>
                   <div>
@@ -749,6 +786,7 @@ export default function RonnyLandingPage() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="bg-[#1a1d29] border-red-600 text-white placeholder:text-neutral-400"
+                      disabled={isSubmitting}
                     />
                   </div>
                   <div>
@@ -759,19 +797,32 @@ export default function RonnyLandingPage() {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="bg-[#1a1d29] border-red-600 text-white placeholder:text-neutral-400 min-h-32"
                       required
+                      disabled={isSubmitting}
                     />
                   </div>
+                  {submitStatus && (
+                    <div
+                      className={`p-3 rounded-lg text-center ${
+                        submitStatus.type === "success"
+                          ? "bg-green-600/20 text-green-400 border border-green-600"
+                          : "bg-red-600/20 text-red-400 border border-red-600"
+                      }`}
+                    >
+                      {submitStatus.message}
+                    </div>
+                  )}
                   <Button
                     type="submit"
-                    className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-black text-lg py-6 tracking-tight"
+                    className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-black text-lg py-6 tracking-tight disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                    disabled={isSubmitting}
                   >
-                    ENVIAR
+                    {isSubmitting ? "ENVIANDO..." : "ENVIAR"}
                   </Button>
                 </form>
                 <p className="text-xs text-neutral-400 mt-4 text-center">
-                  Nota: Los mensajes se registran localmente. Para producción, integra con un servicio de email o base
-                  de datos.
+                  Los mensajes se envían directamente a tu email usando Resend. Configura tu RESEND_API_KEY en las
+                  variables de entorno.
                 </p>
               </Card>
             </div>
@@ -779,16 +830,26 @@ export default function RonnyLandingPage() {
         </div>
       </section>
 
-      <footer className="bg-black py-8 border-t-2 border-red-600">
+      <footer className="bg-red-950 py-8 border-t-2 border-yellow-400">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center gap-4">
-            <Image
-              src="/ronny-logo.png"
-              alt="Ronny's Logo"
-              width={64}
-              height={64}
-              className="drop-shadow-[0_0_15px_rgba(255,215,0,0.6)]"
-            />
+            <div className="flex items-center gap-4">
+              <Image
+                src="/ronny-logo.png"
+                alt="Ronny Chihuahua Logo"
+                width={60}
+                height={60}
+                className="drop-shadow-[0_0_15px_rgba(255,215,0,0.6)]"
+              />
+              <Image
+                src="/ronnys-logo-design.png"
+                alt="Ronny's Logo"
+                width={150}
+                height={50}
+                className="drop-shadow-[0_0_15px_rgba(239,68,68,0.6)]"
+                style={{ background: "transparent" }}
+              />
+            </div>
             <p className="text-neutral-400 text-center">© 2025 Ronny Food Truck. Todos los derechos reservados.</p>
             <p className="text-yellow-400 text-sm">Dulzura sobre ruedas</p>
           </div>
