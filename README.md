@@ -1,30 +1,52 @@
-# LandingPage 
+# Ronny Food Truck - Landing Page
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+Landing page moderna y retro para el food truck Ronny, especializado en postres y antojitos en Ecatepec, México.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/contactoroonys-7594s-projects/v0-landing-page)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/J41qeG4VUqb)
+## 🚀 Tecnologías
 
-## Overview
+- React 18
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui components
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+## 🎨 Características
 
-## Deployment
+- Diseño retro con colores vibrantes (rojo, negro, dorado, amarillo)
+- Totalmente responsive (móvil, tablet, desktop)
+- Animaciones suaves y efectos LED
+- Secciones: Hero, Sobre Nosotros, Menú, Ubicación, Reseñas, Contacto
+- Formulario de contacto funcional (frontend)
+- Integración con Google Maps
+- Enlaces a redes sociales
 
-Your project is live at:
+## 📦 Instalación
 
-**[https://vercel.com/contactoroonys-7594s-projects/v0-landing-page](https://vercel.com/contactoroonys-7594s-projects/v0-landing-page)**
+\`\`\`bash
+# Instalar dependencias
+npm install
 
-## Build your app
+# Ejecutar en modo desarrollo
+npm run dev
 
-Continue building your app on:
+# Construir para producción
+npm run build
 
-**[https://v0.app/chat/projects/J41qeG4VUqb](https://v0.app/chat/projects/J41qeG4VUqb)**
+# Iniciar servidor de producción
+npm start
+\`\`\`
 
-## How It Works
+## 🌐 Desarrollo Local
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+El proyecto estará disponible en `http://localhost:3000`
+
+## 📝 Próximos Pasos
+
+- Integrar backend para el formulario de contacto (FastAPI o Node.js)
+- Agregar más imágenes reales del food truck y productos
+- Implementar sistema de pedidos en línea
+- Agregar galería de fotos de clientes
+
+## 🐕 Sobre Ronny
+
+Ronny es nuestro chihuahua mascota, representado como un logo LED en el food truck. ¡Es la cara de este dulce sueño sobre ruedas!
