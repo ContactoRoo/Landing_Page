@@ -82,36 +82,56 @@ export default function RonnyLandingPage() {
           <nav className="hidden md:flex gap-6">
             <a
               href="#inicio"
-              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-1 rounded"
-              style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight"
+              style={{
+                fontFamily: "Impact, 'Arial Black', sans-serif",
+                WebkitTextStroke: "1.5px #dc2626",
+                paintOrder: "stroke fill",
+              }}
             >
               Inicio
             </a>
             <a
               href="#historia"
-              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-1 rounded"
-              style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight"
+              style={{
+                fontFamily: "Impact, 'Arial Black', sans-serif",
+                WebkitTextStroke: "1.5px #dc2626",
+                paintOrder: "stroke fill",
+              }}
             >
               Historia
             </a>
             <a
               href="#menu"
-              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-1 rounded"
-              style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight"
+              style={{
+                fontFamily: "Impact, 'Arial Black', sans-serif",
+                WebkitTextStroke: "1.5px #dc2626",
+                paintOrder: "stroke fill",
+              }}
             >
               Menú
             </a>
             <a
               href="#encuentranos"
-              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-1 rounded"
-              style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight"
+              style={{
+                fontFamily: "Impact, 'Arial Black', sans-serif",
+                WebkitTextStroke: "1.5px #dc2626",
+                paintOrder: "stroke fill",
+              }}
             >
               Ubicación
             </a>
             <a
               href="#contacto"
-              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-1 rounded"
-              style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+              className="text-yellow-400 hover:text-yellow-300 font-black transition-all tracking-tight"
+              style={{
+                fontFamily: "Impact, 'Arial Black', sans-serif",
+                WebkitTextStroke: "1.5px #dc2626",
+                paintOrder: "stroke fill",
+              }}
             >
               Contacto
             </a>
@@ -134,40 +154,60 @@ export default function RonnyLandingPage() {
               <a
                 href="#inicio"
                 onClick={(e) => handleNavClick(e, "#inicio")}
-                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-2 rounded"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight"
+                style={{
+                  fontFamily: "Impact, 'Arial Black', sans-serif",
+                  WebkitTextStroke: "1.5px #dc2626",
+                  paintOrder: "stroke fill",
+                }}
               >
                 Inicio
               </a>
               <a
                 href="#historia"
                 onClick={(e) => handleNavClick(e, "#historia")}
-                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-2 rounded"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight"
+                style={{
+                  fontFamily: "Impact, 'Arial Black', sans-serif",
+                  WebkitTextStroke: "1.5px #dc2626",
+                  paintOrder: "stroke fill",
+                }}
               >
                 Historia
               </a>
               <a
                 href="#menu"
                 onClick={(e) => handleNavClick(e, "#menu")}
-                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-2 rounded"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight"
+                style={{
+                  fontFamily: "Impact, 'Arial Black', sans-serif",
+                  WebkitTextStroke: "1.5px #dc2626",
+                  paintOrder: "stroke fill",
+                }}
               >
                 Menú
               </a>
               <a
                 href="#encuentranos"
                 onClick={(e) => handleNavClick(e, "#encuentranos")}
-                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-2 rounded"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight"
+                style={{
+                  fontFamily: "Impact, 'Arial Black', sans-serif",
+                  WebkitTextStroke: "1.5px #dc2626",
+                  paintOrder: "stroke fill",
+                }}
               >
                 Ubicación
               </a>
               <a
                 href="#contacto"
                 onClick={(e) => handleNavClick(e, "#contacto")}
-                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight border-2 border-red-600/40 hover:border-red-600/70 px-3 py-2 rounded"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                className="text-yellow-400 hover:text-yellow-300 font-black transition-all text-lg tracking-tight"
+                style={{
+                  fontFamily: "Impact, 'Arial Black', sans-serif",
+                  WebkitTextStroke: "1.5px #dc2626",
+                  paintOrder: "stroke fill",
+                }}
               >
                 Contacto
               </a>
@@ -190,8 +230,12 @@ export default function RonnyLandingPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-8 flex flex-col items-center">
               <h1
-                className="text-3xl md:text-5xl lg:text-6xl font-black text-yellow-400 mb-4 tracking-tighter text-balance bg-black px-6 py-2 rounded-lg inline-block"
-                style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}
+                className="text-3xl md:text-5xl lg:text-6xl font-black text-yellow-400 mb-4 tracking-tighter text-balance"
+                style={{
+                  fontFamily: "Impact, 'Arial Black', sans-serif",
+                  WebkitTextStroke: "2px #dc2626",
+                  paintOrder: "stroke fill",
+                }}
               >
                 Bienvenido a
               </h1>
@@ -206,7 +250,7 @@ export default function RonnyLandingPage() {
                 />
               </div>
               <p
-                className="text-2xl md:text-3xl text-yellow-400 mb-8 font-black text-balance tracking-tight bg-black px-6 py-2 rounded-lg inline-block"
+                className="text-2xl md:text-3xl text-yellow-400 mb-8 font-black text-balance tracking-tight"
                 style={{
                   fontFamily: "Impact, 'Arial Black', sans-serif",
                   WebkitTextStroke: "1.5px #dc2626",
@@ -674,7 +718,7 @@ export default function RonnyLandingPage() {
           <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 items-start">
             <div className="flex flex-col items-center">
               <h3
-                className="text-2xl font-black text-yellow-400 mb-6 tracking-tight bg-black px-4 py-2 rounded-lg"
+                className="text-2xl font-black text-yellow-400 mb-6 tracking-tight"
                 style={{
                   fontFamily: "Impact, 'Arial Black', sans-serif",
                   WebkitTextStroke: "1.5px #dc2626",
@@ -756,7 +800,7 @@ export default function RonnyLandingPage() {
 
             <div className="flex flex-col items-center">
               <h3
-                className="text-2xl font-black text-yellow-400 mb-6 tracking-tight bg-black px-4 py-2 rounded-lg"
+                className="text-2xl font-black text-yellow-400 mb-6 tracking-tight"
                 style={{
                   fontFamily: "Impact, 'Arial Black', sans-serif",
                   WebkitTextStroke: "1.5px #dc2626",
